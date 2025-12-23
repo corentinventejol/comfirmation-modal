@@ -1,0 +1,198 @@
+/* Variables CSS pour la cohérence et la personnalisation */
+:root {
+  --modal-overlay-bg: rgba(0, 0, 0, 0.6);
+  --modal-content-bg: white;
+  --modal-border-color: #d1d5db;
+  --modal-text-color: #374151;
+  --modal-header-bg: white;
+  --modal-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+  --modal-border-radius: 12px;
+  --modal-backdrop-blur: 2px;
+}
+
+/* Variables pour le mode sombre */
+:root.dark {
+  --modal-content-bg: #374151;
+  --modal-border-color: #6b7280;
+  --modal-text-color: #f3f4f6;
+  --modal-header-bg: #1f2937;
+  --modal-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+}
+
+/* Overlay du modal */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: var(--modal-overlay-bg);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  backdrop-filter: blur(var(--modal-backdrop-blur));
+  animation: fadeIn 0.3s ease-out;
+}
+
+/* Contenu principal du modal */
+.modal-content {
+  background-color: var(--modal-content-bg);
+  border-radius: var(--modal-border-radius);
+  box-shadow: var(--modal-shadow);
+  max-width: 500px;
+  width: 90%;
+  max-height: 90vh;
+  overflow: hidden;
+  animation: slideIn 0.3s ease-out;
+  border: 1px solid var(--modal-border-color);
+  outline: none;
+}
+
+/* En-tête du modal */
+.modal-header {
+  padding: 1.5rem;
+  border-bottom: 1px solid var(--modal-border-color);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: var(--modal-header-bg);
+  color: var(--modal-text-color);
+}
+
+.modal-header h2 {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: inherit;
+}
+
+/* Bouton de fermeture */
+.modal-close {
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+  color: var(--modal-text-color);
+  opacity: 0.7;
+  transition: all 0.2s ease;
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  line-height: 1;
+}
+
+.modal-close:hover {
+  opacity: 1;
+  background-color: rgba(0, 0, 0, 0.1);
+}
+
+:root.dark .modal-close:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.modal-close:focus {
+  outline: 2px solid #3b82f6;
+  outline-offset: 2px;
+  opacity: 1;
+}
+
+/* Corps du modal */
+.modal-body {
+  padding: 1.5rem;
+  color: var(--modal-text-color);
+}
+
+.modal-body p {
+  margin: 0;
+  line-height: 1.6;
+  font-size: 1rem;
+}
+
+.modal-body strong {
+  font-weight: 600;
+  color: inherit;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { 
+    opacity: 0; 
+  }
+  to { 
+    opacity: 1; 
+  }
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-20px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Responsive design */
+@media (max-width: 640px) {
+  .modal-content {
+    width: 95%;
+    margin: 1rem;
+    max-height: calc(100vh - 2rem);
+  }
+  
+  .modal-header {
+    padding: 1rem;
+  }
+  
+  .modal-header h2 {
+    font-size: 1.125rem;
+  }
+  
+  .modal-body {
+    padding: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .modal-content {
+    width: 98%;
+    margin: 0.5rem;
+  }
+  
+  .modal-header {
+    padding: 0.75rem;
+  }
+  
+  .modal-body {
+    padding: 0.75rem;
+  }
+}
+
+/* Amélioration de l'accessibilité */
+@media (prefers-reduced-motion: reduce) {
+  .modal-overlay,
+  .modal-content {
+    animation: none;
+  }
+}
+
+/* Focus visible pour l'accessibilité */
+.modal-content:focus-visible {
+  outline: 2px solid #3b82f6;
+  outline-offset: -2px;
+}
+  
+  .modal-header {
+    padding: 1rem;
+  }
+  
+  .modal-body {
+    padding: 1rem;
+  }
+}

@@ -1,39 +1,53 @@
 {
-  "name": "comfirmation-modal",
-  "version": "0.1.0",
-  "private": true,
-  "dependencies": {
-    "@testing-library/dom": "^10.4.1",
-    "@testing-library/jest-dom": "^6.9.1",
-    "@testing-library/react": "^16.3.1",
-    "@testing-library/user-event": "^13.5.0",
-    "react": "^19.2.3",
-    "react-dom": "^19.2.3",
-    "react-scripts": "5.0.1",
-    "web-vitals": "^2.1.4"
-  },
+  "name": "employee-confirmation-modal",
+  "version": "1.0.0",
+  "description": "Modal de confirmation React pour création d'employé avec support dark mode et responsive",
+  "main": "lib/index.js",
+  "module": "esm/index.js",
+  "types": "lib/index.d.ts",
+  "files": [
+    "lib",
+    "esm",
+    "src"
+  ],
   "scripts": {
-    "start": "react-scripts start",
-    "build": "react-scripts build",
-    "test": "react-scripts test",
-    "eject": "react-scripts eject"
+    "build": "babel src --out-dir lib --copy-files",
+    "build:esm": "babel src --out-dir esm --copy-files --env-name esm",
+    "build:all": "npm run build && npm run build:esm",
+    "prepublishOnly": "npm run build:all",
+    "clean": "rimraf lib esm"
   },
-  "eslintConfig": {
-    "extends": [
-      "react-app",
-      "react-app/jest"
-    ]
+  "keywords": [
+    "react",
+    "modal",
+    "confirmation",
+    "employee",
+    "dark-mode",
+    "responsive",
+    "accessibility"
+  ],
+  "author": "Votre Nom",
+  "license": "MIT",
+  "peerDependencies": {
+    "react": ">=16.8.0",
+    "react-dom": ">=16.8.0"
   },
-  "browserslist": {
-    "production": [
-      ">0.2%",
-      "not dead",
-      "not op_mini all"
-    ],
-    "development": [
-      "last 1 chrome version",
-      "last 1 firefox version",
-      "last 1 safari version"
-    ]
-  }
+  "devDependencies": {
+    "@babel/cli": "^7.28.3",
+    "@babel/core": "^7.28.5",
+    "@babel/preset-env": "^7.28.5",
+    "@babel/preset-react": "^7.28.5",
+    "rimraf": "^5.0.10"
+  },
+  "engines": {
+    "node": ">=16.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/votre-username/employee-confirmation-modal.git"
+  },
+  "bugs": {
+    "url": "https://github.com/votre-username/employee-confirmation-modal/issues"
+  },
+  "homepage": "https://github.com/votre-username/employee-confirmation-modal#readme"
 }

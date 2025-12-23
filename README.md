@@ -1,23 +1,91 @@
-# Getting Started with Create React App
+# Employee Confirmation Modal
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Un composant React modal de confirmation pour la création d'employés, avec support du mode sombre, responsive et accessible.
 
-## Available Scripts
+## Installation
 
-In the project directory, you can run:
+```bash
+npm install employee-confirmation-modal
+```
 
-### `npm start`
+## Utilisation
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+```jsx
+import React, { useState } from 'react';
+import EmployeeConfirmationModal from 'employee-confirmation-modal';
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+function App() {
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [employee, setEmployee] = useState({
+    firstName: 'Jean',
+    lastName: 'Dupont'
+  });
 
-### `npm test`
+  return (
+    <div>
+      <button onClick={() => setIsModalOpen(true)}>
+        Créer un employé
+      </button>
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+      <EmployeeConfirmationModal
+        isOpen={isModalOpen}
+        onClose={() => setIsModalOpen(false)}
+        employee={employee}
+        title="Employé créé avec succès !"
+      />
+    </div>
+  );
+}
+```
+
+## Props
+
+| Prop | Type | Défaut | Description |
+|------|------|--------|-------------|
+| `isOpen` | `boolean` | `false` | État d'ouverture du modal |
+| `onClose` | `function` | - | Fonction appelée à la fermeture |
+| `employee` | `object` | `{}` | Données de l'employé `{firstName, lastName}` |
+| `title` | `string` | `"Employé créé avec succès !"` | Titre du modal |
+| `message` | `string` | - | Message personnalisé |
+| `children` | `ReactNode` | - | Contenu personnalisé |
+| `className` | `string` | `''` | Classes CSS additionnelles |
+
+## Fonctionnalités
+
+- ✅ **Responsive** : Adapté mobile et desktop
+- ✅ **Mode sombre** : Support automatique avec `:root.dark`
+- ✅ **Accessible** : ARIA labels, navigation clavier
+- ✅ **Animations** : FadeIn et SlideIn fluides
+- ✅ **Fermeture** : Échap, clic overlay, bouton fermer
+
+## Mode sombre
+
+Le modal supporte automatiquement le mode sombre. Ajoutez la classe `dark` à votre élément `:root` :
+
+```javascript
+// Activer le mode sombre
+document.documentElement.classList.add('dark');
+```
+
+## Scripts de développement
+
+```bash
+# Build CommonJS
+npm run build
+
+# Build ES Modules  
+npm run build:esm
+
+# Build les deux versions
+npm run build:all
+
+# Nettoyer les builds
+npm run clean
+```
+
+## Licence
+
+MIT
 
 ### `npm run build`
 

@@ -1,17 +1,21 @@
-import React from 'react';
-import ReactDOM from 'react-dom/client';
-import './index.css';
-import App from './App';
-import reportWebVitals from './reportWebVitals';
+// Export principal
+import EmployeeConfirmationModal from './confirmationModal.jsx';
 
-const root = ReactDOM.createRoot(document.getElementById('root'));
-root.render(
-  <React.StrictMode>
-    <App />
-  </React.StrictMode>
-);
+// Export par défaut
+export default EmployeeConfirmationModal;
 
-// If you want to start measuring performance in your app, pass a function
-// to log results (for example: reportWebVitals(console.log))
-// or send to an analytics endpoint. Learn more: https://bit.ly/CRA-vitals
-reportWebVitals();
+// Export nommé pour compatibilité
+export { EmployeeConfirmationModal };
+
+// Export nommé alternatif pour plus de flexibilité
+export { EmployeeConfirmationModal as ConfirmationModal };
+
+// Export du CSS (optionnel, pour les bundlers qui le supportent)
+export { default as ConfirmationModalStyles } from './confirmationModal.css';
+
+// Compatibilité CommonJS pour les environnements Node.js
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = EmployeeConfirmationModal;
+  module.exports.default = EmployeeConfirmationModal;
+  module.exports.EmployeeConfirmationModal = EmployeeConfirmationModal;
+}
