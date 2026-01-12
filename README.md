@@ -13,13 +13,10 @@ npm install employee-confirmation-modal
 ```jsx
 import React, { useState } from 'react';
 import EmployeeConfirmationModal from 'employee-confirmation-modal';
+import 'employee-confirmation-modal/lib/confirmationModal.css';
 
 function App() {
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const [employee, setEmployee] = useState({
-    firstName: 'Jean',
-    lastName: 'Dupont'
-  });
 
   return (
     <div>
@@ -30,7 +27,7 @@ function App() {
       <EmployeeConfirmationModal
         isOpen={isModalOpen}
         onClose={() => setIsModalOpen(false)}
-        employee={employee}
+        employeeName="Jean Dupont"
         title="Employé créé avec succès !"
       />
     </div>
@@ -45,6 +42,7 @@ function App() {
 | `isOpen` | `boolean` | `false` | État d'ouverture du modal |
 | `onClose` | `function` | - | Fonction appelée à la fermeture |
 | `employee` | `object` | `{}` | Données de l'employé `{firstName, lastName}` |
+| `employeeName` | `string` | - | Nom complet de l'employé (alternative à employee) |
 | `title` | `string` | `"Employé créé avec succès !"` | Titre du modal |
 | `message` | `string` | - | Message personnalisé |
 | `children` | `ReactNode` | - | Contenu personnalisé |

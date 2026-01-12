@@ -1,6 +1,6 @@
 {
   "name": "employee-confirmation-modal",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Modal de confirmation React pour création d'employé avec support dark mode et responsive",
   "main": "lib/index.js",
   "module": "esm/index.js",
@@ -44,7 +44,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/votre-username/employee-confirmation-modal.git"
+    "url": "git+https://github.com/votre-username/employee-confirmation-modal.git"
   },
   "bugs": {
     "url": "https://github.com/votre-username/employee-confirmation-modal/issues"

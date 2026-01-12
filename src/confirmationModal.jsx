@@ -1,12 +1,14 @@
 import { useEffect } from 'react'
-import './ConfirmationModal.css'
+// Note: Le CSS doit être importé manuellement par l'utilisateur du package
+// import './confirmationModal.css'
 
 /**
  * Modal de confirmation pour création d'employé
  * @param {Object} props
  * @param {boolean} props.isOpen - État d'ouverture du modal
  * @param {Function} props.onClose - Fonction de fermeture
- * @param {Object} props.employee - Données de l'employé créé
+ * @param {Object} props.employee - Données de l'employé créé (optionnel si employeeName est fourni)
+ * @param {string} props.employeeName - Nom complet de l'employé (alternative à employee.firstName/lastName)
  * @param {string} props.title - Titre personnalisé (optionnel)
  * @param {string} props.message - Message personnalisé (optionnel)
  * @param {React.ReactNode} props.children - Contenu personnalisé (optionnel)
@@ -16,6 +18,7 @@ function EmployeeConfirmationModal({
   isOpen = false,
   onClose,
   employee = {},
+  employeeName,
   title = "Employé créé avec succès !",
   message,
   children,
@@ -83,7 +86,7 @@ function EmployeeConfirmationModal({
             <p>
               {message || (
                 <>
-                  L'employé <strong>{employee.firstName} {employee.lastName}</strong> a été ajouté avec succès.
+                  L'employé <strong>{employeeName || `${employee.firstName} ${employee.lastName}`}</strong> a été ajouté avec succès.
                 </>
               )}
             </p>
